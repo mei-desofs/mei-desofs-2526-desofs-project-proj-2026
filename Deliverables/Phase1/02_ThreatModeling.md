@@ -86,7 +86,7 @@
 | ID | Threat | L | I | Score | Mitigation |
 |---|---|---|---|---|---|
 | T15 | XSS in comments | 4 | 4 | 16 | M15: HTML entity encoding on output |
-| T16 | Unauthorized comment edit | 3 | 4 | 12 | M16: Author/manager only validation |
+| T16 | Unauthorized comment edit | 3 | 4 | 12 | M16: Author only validation |
 | T17 | Soft-delete visibility | 2 | 3 | 6 | M17: Query filters (WHERE deletedAt IS NULL) |
 
 ### Logging Threats
