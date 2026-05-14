@@ -1,7 +1,9 @@
 import { Router } from "express";
 import { ReservationController } from "../Controller/ReservationController";
+import { authMiddleware } from "../middlewares/authMiddleware";
 
 const router = Router();
+router.use(authMiddleware);
 
 router.post("/", ReservationController.createReservation);
 router.get("/", ReservationController.listReservations);

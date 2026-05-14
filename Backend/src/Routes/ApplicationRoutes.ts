@@ -26,6 +26,8 @@ const upload = multer({
 });
 
 const router = Router();
+// MT1-Solution: deny-by-default — todas as rotas deste router exigem JWT
+router.use(authMiddleware);
 
 // Criar nova aplicação com FarmerProducts e documentos PDF
 router.post("/", upload.array("documents"), ApplicationController.createApplicationWithFiles);
@@ -36,9 +38,8 @@ router.put("/:applicationId", upload.array("documents"), ApplicationController.u
 // Listar todas as aplicações
 router.get("/", ApplicationController.listApplications);
 
-// Get document of one application
-// MT14-Solution: authenticated route - only logged-in users can fetch documents (R4)
-router.get('/:applicationId/documents/:filename', authMiddleware, ApplicationController.getDocument);
+// Get document of one application (MT14 + MT1: JWT via router.use)
+router.get('/:applicationId/documents/:filename', ApplicationController.getDocument);
 
 // Obter aplicação por userId
 router.get("/user/:userId", ApplicationController.getApplicationByUser);

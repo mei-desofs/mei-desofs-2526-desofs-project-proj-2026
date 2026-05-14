@@ -1,7 +1,9 @@
 import { Router } from "express";
 import { FarmerProductController } from "../Controller/FarmerProductController";
+import { authMiddleware } from "../middlewares/authMiddleware";
 
 const router = Router();
+router.use(authMiddleware);
 
 // Criar produtos do agricultor para uma aplicação
 router.post("/", FarmerProductController.create);
