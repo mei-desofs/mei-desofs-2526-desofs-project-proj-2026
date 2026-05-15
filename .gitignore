@@ -164,3 +164,9 @@ buildNumber.properties
 
 # API
 Api/.idea/
+Api/target/
+Api/.env.local
+Api/.env.dev
+Api/.env.production
+Api/set-env.ps1
+Api/set-env.sh
