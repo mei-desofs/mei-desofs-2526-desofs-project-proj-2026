@@ -1,0 +1,2272 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "DFD Level 2 - Course Management",
+    "owner": "DESOFS Team",
+    "description": "Tightened Threat Dragon model for course management with explicit authorization, validation, and audit logging flows.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": ""
+      }
+    ],
+    "diagrams": [
+      {
+        "version": "2.6.2",
+        "id": 0,
+        "title": "Course Management",
+        "description": "Professor creates courses and sessions, students enroll in courses and view course information with authorization, validation, and audit logging.",
+        "diagramType": "STRIDE",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "cells": [
+          {
+            "position": {
+              "x": 220,
+              "y": 35
+            },
+            "size": {
+              "width": 1030,
+              "height": 500
+            },
+            "attrs": {
+              "label": {
+                "text": "LearningMore Backend Trust Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000003",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "LearningMore Backend Trust Boundary\n",
+              "description": "Backend APIs, business logic, and controlled data stores for course management.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "8a31db7d-b7a4-47db-bf9b-520000000013",
+                "8a31db7d-b7a4-47db-bf9b-520000000014",
+                "8a31db7d-b7a4-47db-bf9b-520000000012"
+              ],
+              "containedElements": [
+                "8a31db7d-b7a4-47db-bf9b-520000000004",
+                "8a31db7d-b7a4-47db-bf9b-520000000005",
+                "8a31db7d-b7a4-47db-bf9b-520000000006",
+                "8a31db7d-b7a4-47db-bf9b-520000000007",
+                "8a31db7d-b7a4-47db-bf9b-520000000008",
+                "8a31db7d-b7a4-47db-bf9b-520000000009",
+                "8a31db7d-b7a4-47db-bf9b-520000000010"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 100
+            },
+            "size": {
+              "width": 150,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Professor\n"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "92040bab-f7de-4d48-88be-eb88cb5d0531"
+                },
+                {
+                  "group": "right",
+                  "id": "1f0576db-cb0f-4e93-ae84-68c72fae1f95"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6b669c4d-05b6-4a54-85bd-652ca112caf8"
+                },
+                {
+                  "group": "left",
+                  "id": "933b23c5-99aa-457f-b363-5da45d0e6888"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000001",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Professor",
+              "description": "Authenticated professor user creating courses and managing sessions.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 330
+            },
+            "size": {
+              "width": 150,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Student"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "5c166adf-cd3b-4087-939d-9af7a7b2fea7"
+                },
+                {
+                  "group": "right",
+                  "id": "e5d39e4c-949b-4d44-8221-8fae3816e5d5"
+                },
+                {
+                  "group": "bottom",
+                  "id": "bdd9c4f0-85de-4afb-b31e-831257228ca6"
+                },
+                {
+                  "group": "left",
+                  "id": "2b947ed1-7162-4691-a224-46cab0d30b44"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000002",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Student\n",
+              "description": "Authenticated student user enrolling in courses and viewing course information.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "JWT + Enroll (HTTPS)",
+              "description": "Student sends authenticated request to enroll in course.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "8a31db7d-b7a4-47db-bf9b-520000000003"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "JWT + Enroll (HTTPS)"
+                  }
+                }
+              }
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000013",
+            "position": {
+              "x": 150,
+              "y": 240
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000002"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000004"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Access Request (HTTPS + JWT)\n",
+              "description": "Student sends authenticated request to view courses.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "557a13ba-9d21-43fc-a008-e84f8c0f76e1",
+                  "title": "Credential theft leading to impersonation",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Stolen student credentials are used to impersonate the student and access submissions/course data.",
+                  "mitigation": "Strong passwords + MFA, anomaly detection, login rate limiting.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "8a31db7d-b7a4-47db-bf9b-520000000003"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Access Request (HTTPS + JWT)\n"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000014",
+            "position": {
+              "x": 150,
+              "y": 300
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000002"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000004"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Authorized (RBAC)\n",
+              "description": "Validated professor role authorized for course creation.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Authorized (RBAC)"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000015",
+            "position": {
+              "x": 280,
+              "y": 140
+            },
+            "size": {
+              "width": 70,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000004"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000005"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Authorized (RBAC)",
+              "description": "Validated student role authorized for enrollment.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Authorized (RBAC)"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000016",
+            "position": {
+              "x": 280,
+              "y": 250
+            },
+            "size": {
+              "width": 70,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000004"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000006"
+            },
+            "vertices": [
+              {
+                "x": 460,
+                "y": 310
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Authorized (RBAC)\n",
+              "description": "Validated professor role authorized for session management.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Authorized (RBAC)"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000017",
+            "position": {
+              "x": 280,
+              "y": 340
+            },
+            "size": {
+              "width": 70,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000004"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000007"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Authorized (RBAC)\n",
+              "description": "Validated student role authorized for course viewing.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Authorized (RBAC)"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000018",
+            "position": {
+              "x": 280,
+              "y": 430
+            },
+            "size": {
+              "width": 70,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000004"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000008"
+            },
+            "vertices": [
+              {
+                "x": 580,
+                "y": 290
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Store Course",
+              "description": "Write course metadata and rules to Course Store.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "JDBC/TLS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Store Course\n"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000019",
+            "position": {
+              "x": 420,
+              "y": 230
+            },
+            "size": {
+              "width": 80,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000005"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000009"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Read course + Update\n",
+              "description": "Read course data for validation, then write enrollment record.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "JDBC/TLS",
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000011",
+                  "number": 11,
+                  "title": "Role escalation - student becomes course creator",
+                  "description": "Attacker escalates from student role to professor role to create unauthorized courses.",
+                  "mitigation": "Validate role in JWT against course creation permission. Implement explicit role hierarchy checks. Log role usage mismatches. Monitor for unauthorized role transitions.",
+                  "modelType": "STRIDE",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "status": "Open"
+                }
+              ],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Read course + Update"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000020",
+            "position": {
+              "x": 420,
+              "y": 290
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000006"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000009"
+            },
+            "vertices": [
+              {
+                "x": 760,
+                "y": 180
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Read course + Store",
+              "description": "Read course data for validation, then write session record.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "JDBC/TLS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Read course + Store\n"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000021",
+            "position": {
+              "x": 420,
+              "y": 380
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000007"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000009"
+            },
+            "vertices": [
+              {
+                "x": 920,
+                "y": 210
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Read courses",
+              "description": "Retrieve enrolled courses for student view.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "JDBC/TLS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Read courses"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000022",
+            "position": {
+              "x": 420,
+              "y": 470
+            },
+            "size": {
+              "width": 80,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000009"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000008"
+            },
+            "vertices": [
+              {
+                "x": 1070,
+                "y": 190
+              },
+              {
+                "x": 1050,
+                "y": 210
+              },
+              {
+                "x": 900,
+                "y": 400
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Log creation\n",
+              "description": "Write course creation event to Audit Log.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal logging API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Log creation"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000023",
+            "position": {
+              "x": 420,
+              "y": 290
+            },
+            "size": {
+              "width": 80,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000005"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000010"
+            },
+            "vertices": [
+              {
+                "x": 700,
+                "y": 300
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "\nLog enrollment",
+              "description": "Write enrollment event to Audit Log.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal logging API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Log enrollment"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000024",
+            "position": {
+              "x": 420,
+              "y": 350
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000006"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000010"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "\nLog session",
+              "description": "Write session creation event to Audit Log.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal logging API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Log session"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000025",
+            "position": {
+              "x": 420,
+              "y": 410
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000007"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000010"
+            },
+            "vertices": [
+              {
+                "x": 960,
+                "y": 250
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "\nLog view",
+              "description": "Write course view event to Audit Log.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal logging API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Log view"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000026",
+            "position": {
+              "x": 420,
+              "y": 520
+            },
+            "size": {
+              "width": 80,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000008"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000010"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Cache poisoning",
+              "description": "Course data retrieval and caching.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Internal API",
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000018",
+                  "number": 18,
+                  "title": "Cache poisoning in course data retrieval",
+                  "description": "Attacker injects malicious cached course data causing students to see incorrect course information or unauthorized courses.",
+                  "mitigation": "Implement cache invalidation on course updates. Use cache headers (max-age: 300s). Validate cached data integrity with checksums. Implement cache bypass for sensitive queries.",
+                  "modelType": "STRIDE",
+                  "type": "Tampering",
+                  "severity": "Medium",
+                  "status": "Open"
+                }
+              ],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Cache poisoning\n"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000027",
+            "position": {
+              "x": 420,
+              "y": 290
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000009"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000008"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Access Request (HTTPS + JWT)\n",
+              "description": "Professor sends authenticated request to create class sessions.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "0a9aaaff-8935-40ec-9b1a-f30ce120362e",
+                  "title": "Privilege escalation via credential compromise",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker compromises a professor account and performs professor-only actions (create/modify assignments).",
+                  "mitigation": "MFA for professor accounts, alerting on privileged actions, strict RBAC checks.Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "8a31db7d-b7a4-47db-bf9b-520000000003"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Access Request (HTTPS + JWT)\n"
+            ],
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000012",
+            "position": {
+              "x": 150,
+              "y": 160
+            },
+            "size": {
+              "width": 100,
+              "height": 40
+            },
+            "source": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000001"
+            },
+            "target": {
+              "cell": "8a31db7d-b7a4-47db-bf9b-520000000004"
+            },
+            "vertices": [
+              {
+                "x": 250,
+                "y": 210
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 200
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Validate Access"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "3c4b659f-c4bc-420d-bd92-a2a25d490a9e"
+                },
+                {
+                  "group": "right",
+                  "id": "9885136d-482c-440a-ae69-17350cff38c8"
+                },
+                {
+                  "group": "bottom",
+                  "id": "faf70406-ac77-4920-8899-926f64629298"
+                },
+                {
+                  "group": "left",
+                  "id": "90ff4ccb-8849-4bdd-9af8-1e0443c907aa"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000004",
+            "data": {
+              "type": "tm.Process",
+              "name": "Validate Access\n",
+              "description": "JWT validation, RBAC check, and enrollment verification for all course operations.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "System",
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000001",
+                  "number": 1,
+                  "title": "Forged JWT bypasses course access control",
+                  "description": "An attacker presents a forged or stolen JWT token claiming professor or student role and bypasses access validation for course operations.",
+                  "mitigation": "Validate JWT signature using RSA public key, verify issuer, audience, expiry. Implement token revocation list (TRL) for compromised tokens. Use short-lived tokens (5-15 min) with refresh token rotation.",
+                  "modelType": "STRIDE",
+                  "type": "Spoofing",
+                  "severity": "High",
+                  "status": "Open"
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 520,
+              "y": 90
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Create Course"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "37b54476-8646-4cdf-af26-fa978f8f872d"
+                },
+                {
+                  "group": "right",
+                  "id": "5b52ae20-d7a2-472c-8103-b1d17c42fd75"
+                },
+                {
+                  "group": "bottom",
+                  "id": "2f9c1b3b-36d7-433f-8477-a1906b143728"
+                },
+                {
+                  "group": "left",
+                  "id": "36f7fd0f-76a8-4aa6-9df7-b3870ab7c68c"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000005",
+            "data": {
+              "type": "tm.Process",
+              "name": "\nCreate Course",
+              "description": "Create course with metadata, schedule, and enrollment rules.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "Professor",
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000006",
+                  "number": 6,
+                  "title": "Denial of service on course creation endpoint",
+                  "description": "Attacker floods the course creation process with rapid requests causing service degradation.",
+                  "mitigation": "Implement rate limiting: 10 courses per professor per hour. Use request throttling by JWT. Monitor endpoint response times. Implement circuit breaker pattern.",
+                  "modelType": "STRIDE",
+                  "type": "Denial of service",
+                  "severity": "High",
+                  "status": "Open"
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 520,
+              "y": 310
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Manage Enrollment\n"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "447ec85c-58ab-4e0e-9ddb-3ca954ce24fa"
+                },
+                {
+                  "group": "right",
+                  "id": "53dab227-87c6-4a8b-bfc2-67cfd5babb6d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "754b645d-b400-48bd-bbf8-901b90075453"
+                },
+                {
+                  "group": "left",
+                  "id": "25b81c36-d309-4d62-a4c8-43989b5ef7a2"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000006",
+            "data": {
+              "type": "tm.Process",
+              "name": "Manage Enrollment",
+              "description": "Enroll student in course, validate prerequisites and capacity.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "Student",
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000007",
+                  "number": 7,
+                  "title": "Denial of service on enrollment endpoint",
+                  "description": "Attacker floods course enrollment process with bulk enrollment requests exhausting system resources.",
+                  "mitigation": "Implement rate limiting per student: 5 enrollments per minute. Implement course capacity limits. Use queue-based enrollment for high-load courses. Monitor enrollment spike patterns.",
+                  "modelType": "STRIDE",
+                  "type": "Denial of service",
+                  "severity": "High",
+                  "status": "Open"
+                },
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000010",
+                  "number": 10,
+                  "title": "Authorization bypass in enrollment validation",
+                  "description": "Attacker bypasses enrollment prerequisites or capacity validation to enroll in restricted courses.",
+                  "mitigation": "Validate prerequisites server-side before enrollment. Check course capacity dynamically. Verify enrollment rules match course definition. Implement two-phase commit for enrollment.",
+                  "modelType": "STRIDE",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "status": "Open"
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 760,
+              "y": 200
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Manage Sessions"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "4d281ba9-7a37-43ed-9d5c-f3998c138aef"
+                },
+                {
+                  "group": "right",
+                  "id": "aa3b7f22-a990-4e6a-8ae0-df7726791818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9a738876-a444-4a95-9282-7c0f81b9b5af"
+                },
+                {
+                  "group": "left",
+                  "id": "196034d8-ebf6-4348-a36b-d4dfdccebb1d"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000007",
+            "data": {
+              "type": "tm.Process",
+              "name": "\nManage Sessions",
+              "description": "Create and schedule class sessions for course.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "Professor",
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000005",
+                  "number": 5,
+                  "title": "Course session schedule tampering",
+                  "description": "Attacker modifies class session schedules, locations, or instructors without authorization.",
+                  "mitigation": "Restrict session modifications to course owner professor. Validate session time against course schedule. Notify enrolled students of session changes. Log modifications with change audit trail.",
+                  "modelType": "STRIDE",
+                  "type": "Tampering",
+                  "severity": "Medium",
+                  "status": "Open"
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 760,
+              "y": 380
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "View Courses"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "1163c894-1ecb-4b1b-b760-3e54d48edaf7"
+                },
+                {
+                  "group": "right",
+                  "id": "3e376556-e7d3-4001-ae3d-4729303f12d1"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6391de52-5751-47c3-a830-ad1c75264011"
+                },
+                {
+                  "group": "left",
+                  "id": "e2170f1f-e3ea-4c93-b5b1-ed7172f44502"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000008",
+            "data": {
+              "type": "tm.Process",
+              "name": "\nView Courses",
+              "description": "Display enrolled courses and course details to student.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "Student",
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000008",
+                  "number": 8,
+                  "title": "Unauthorized course information disclosure",
+                  "description": "Attacker queries course view endpoint to retrieve restricted course information (roster, contact info, internal notes).",
+                  "mitigation": "Implement field-level security: only show enrolled students their courses and basic info. Mask sensitive fields (internal notes). Validate student enrollment before returning course details.",
+                  "modelType": "STRIDE",
+                  "type": "Information disclosure",
+                  "severity": "High",
+                  "status": "Open"
+                },
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000009",
+                  "number": 9,
+                  "title": "Course enrollment information leakage",
+                  "description": "Attacker infers enrollment status or student count through response time analysis or error message differences.",
+                  "mitigation": "Normalize response times for authorization failures. Use consistent error messages. Implement request obfuscation. Log authorization failures for anomaly detection.",
+                  "modelType": "STRIDE",
+                  "type": "Information disclosure",
+                  "severity": "Medium",
+                  "status": "Open"
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1010,
+              "y": 90
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Course Store"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "55c78485-984a-4949-ba5a-3a21112769fe"
+                },
+                {
+                  "group": "right",
+                  "id": "0404259e-6da8-485f-9576-5a33071f95a5"
+                },
+                {
+                  "group": "bottom",
+                  "id": "3d9b75a4-8710-4184-a32c-7f35c4eeaeb6"
+                },
+                {
+                  "group": "left",
+                  "id": "56f6bad3-d908-4b39-86f4-7933abb5aa1b"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000009",
+            "data": {
+              "type": "tm.Store",
+              "name": "Course Store\n",
+              "description": "Persistent course data: metadata, enrollment records, class sessions, descriptions (encrypted).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000003",
+                  "number": 3,
+                  "title": "Course data tampering - unauthorized modification",
+                  "description": "Attacker modifies course metadata, schedule, or enrollment rules through compromised access or authorization bypass.",
+                  "mitigation": "Implement row-level security at database layer. Validate all course modifications against course ownership. Log all updates with before/after values. Use database transactions with ACID guarantees.",
+                  "modelType": "STRIDE",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "status": "Open"
+                },
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000004",
+                  "number": 4,
+                  "title": "Unauthorized enrollment tampering",
+                  "description": "Attacker modifies enrollment records to add/remove students from courses without authorization.",
+                  "mitigation": "Enforce RBAC: only professors can modify enrollments for their courses. Validate enrollment capacity against course max enrollment. Log all enrollment changes with actor identification.",
+                  "modelType": "STRIDE",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "status": "Open"
+                },
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000015",
+                  "number": 15,
+                  "title": "Course Store data breach - sensitive information exposed",
+                  "description": "Database breach exposes course metadata, enrollment records, professor contact information stored in Course Store.",
+                  "mitigation": "Encrypt course data at rest using AES-256. Restrict database access with network segmentation. Implement database activity monitoring (DAM). Use role-based database access controls.",
+                  "modelType": "STRIDE",
+                  "type": "Information disclosure",
+                  "severity": "High",
+                  "status": "Open"
+                },
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000016",
+                  "number": 16,
+                  "title": "SQL injection in course data queries",
+                  "description": "Attacker injects SQL commands through course search or filter parameters to extract sensitive data.",
+                  "mitigation": "Use parameterized queries (PreparedStatements) for all database operations. Implement input validation (whitelist course fields). Use ORM frameworks that escape queries. Implement WAF rules.",
+                  "modelType": "STRIDE",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "status": "Open"
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1010,
+              "y": 280
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Audit Log"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f12ed449-0311-4441-8505-fb58faede589"
+                },
+                {
+                  "group": "right",
+                  "id": "077013e9-35f8-44c3-81b5-033566b36a68"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7622d524-d5a6-4e33-8b5e-61ba9eb1d125"
+                },
+                {
+                  "group": "left",
+                  "id": "3e58d234-4e88-47ee-acc8-eac3acd7bc37"
+                }
+              ]
+            },
+            "id": "8a31db7d-b7a4-47db-bf9b-520000000010",
+            "data": {
+              "type": "tm.Store",
+              "name": "Audit Log\n",
+              "description": "Immutable append-only log of course creation, enrollment changes, session scheduling, and view events (encrypted).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": true,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000012",
+                  "number": 12,
+                  "title": "Audit trail tampering - course events not logged",
+                  "description": "Attacker modifies or deletes audit log entries to hide unauthorized course modifications.",
+                  "mitigation": "Store audit log in immutable append-only database. Use cryptographic hashing to detect tampering. Restrict audit log access to security team only. Replicate audit logs to external system.",
+                  "modelType": "STRIDE",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "status": "Open"
+                },
+                {
+                  "threatId": "f70f9114-e8db-45f8-b4fb-200000000017",
+                  "number": 17,
+                  "title": "Audit log compromise - deletion or modification",
+                  "description": "Attacker gains database access and modifies audit log entries to hide course modification traces.",
+                  "mitigation": "Implement write-once read-many (WORM) storage for audit logs. Use cryptographic signing of audit entries. Monitor audit log for deletions. Replicate to off-site secure storage.",
+                  "modelType": "STRIDE",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "status": "Open"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 20
+  }
+}
