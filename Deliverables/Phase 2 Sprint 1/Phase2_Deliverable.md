@@ -1,0 +1,13 @@
+# Tabela de Mapeamento de Avaliação
+
+A tabela seguinte mapeia os critérios de avaliação para as evidências e documentação específicas presentes neste repositório.
+
+| Critério                        | Peso    | Requisitos Abordados                                                                        | Referência no Repositório | Destaques Principais                                                                                                  |
+|:--------------------------------|:--------|:--------------------------------------------------------------------------------------------|:--------------------------|:----------------------------------------------------------------------------------------------------------------------|
+| **Organização e Linguagem**     | **5%**  | Estrutura do documento, organização do repositório, gramática e clareza                     | [README.md](../../README.md) | Repositório bem estruturado com documentação centralizada; navegação intuitiva; erros de linguagem mínimos.           |
+| **Desenvolvimento**             | **30%** | Implementação funcional, boas práticas, práticas de segurança                               | [Development_Best_Practices.md](../../Documentation/Phase%202/Development/Development_Best_Practices.md) <br> [Implementation_Technical_Notes.md](../../Documentation/Phase%202/Development/Implementation_Technical_Notes.md) | Demonstra capacidades de automação; inclui revisões de código, análise estática, SCA e auditorias de segurança.       |
+| **Build e Testes**              | **30%** | Inventário de componentes, execução de testes, validação, análise dinâmica                  | [Test_Plan.md](../../Documentation/Phase%202/Build_Test/Test_Plan.md) <br> [Artifact_Scanning.md](../../Documentation/Phase%202/Build_Test/Artifact_Scanning.md) | Abrange planos de teste, análise de artefactos, validação de configurações e análise em tempo de execução.            |
+| **Automação de Pipeline**       | **20%** | Automação de práticas de desenvolvimento e segurança                                        | [Pipeline.md](../../Documentation/Phase%202/Build_Test/Pipeline.md) | Grande parte dos processos automatizados (CI/CD); integração de segurança e testes no pipeline.                       |
+| **ASVS**                        | **15%** | Completude da avaliação ASVS e rastreabilidade                                              | [DAST](../../Documentation/Phase%202/DAST/DAST-ZAP-Report.md) <br> [ASVS](../../Documentation/Phase%202/ASVS/ASVS_analysis.xlsx) <br> [Rastreabilidade](../../Documentation/Phase%202/Traceability/Traceability) | Avaliação ASVS completa; rastreabilidade clara entre requisitos e testes de segurança correspondentes.                |
+
+---
