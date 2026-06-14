@@ -1,14 +1,15 @@
 using System.ComponentModel.DataAnnotations;
+using TeaShop.Application.Validation;
 
 namespace TeaShop.Application.Products;
 
 public sealed record CreateCategoryRequest(
-    [Required, MaxLength(100)] string Name,
-    [MaxLength(500)] string? Description);
+    [Required, MaxLength(100), NoHtml] string Name,
+    [MaxLength(500), NoHtml] string? Description);
 
 public sealed record UpdateCategoryRequest(
-    [MaxLength(100)] string? Name,
-    [MaxLength(500)] string? Description);
+    [MaxLength(100), NoHtml] string? Name,
+    [MaxLength(500), NoHtml] string? Description);
 
 public sealed record CategoryResponse(
     Guid Id,

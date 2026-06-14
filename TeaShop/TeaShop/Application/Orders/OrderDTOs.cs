@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using TeaShop.Application.Validation;
 
 namespace TeaShop.Application.Orders.DTOs;
 
@@ -31,7 +32,7 @@ public sealed record UpdateOrderStatusRequest(
 );
 
 public sealed record ExportSalesReportRequest(
-    string ReportName,
+    [Required, MaxLength(100), NoHtml] string ReportName,
     [property: JsonRequired] DateTime StartDate,
     [property: JsonRequired] DateTime EndDate) : IValidatableObject
 {

@@ -44,6 +44,11 @@ public sealed class FileUploadService : IFileUploadService
         if (!_settings.AllowedExtensions.Contains(extension))
             throw new DomainException("Invalid file extension.");
 
+        // Double-extension guard: rejects "malware.exe.jpg" style names
+        var nameWithoutExt = Path.GetFileNameWithoutExtension(file.FileName);
+        if (Path.HasExtension(nameWithoutExt))
+            throw new DomainException("Invalid file name.");
+
         using (var stream = file.OpenReadStream())
         {
             var buffer = new byte[8];

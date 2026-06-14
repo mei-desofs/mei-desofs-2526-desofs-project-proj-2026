@@ -19,4 +19,7 @@ public sealed record UpdateAddressRequest(
     [Required, MaxLength(20)] string PostalCode,
     [Required, MaxLength(100)] string Country
 );
-public record ChangePasswordRequest(string CurrentPassword, string NewPassword);
+public sealed record ChangePasswordRequest(
+    [Required, MinLength(1), MaxLength(128)] string CurrentPassword,
+    [Required, MinLength(15), MaxLength(128)] string NewPassword
+);

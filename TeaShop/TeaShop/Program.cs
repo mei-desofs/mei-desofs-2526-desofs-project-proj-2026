@@ -43,7 +43,7 @@ builder.Services.AddAuthentication(options =>
     options.DefaultChallengeScheme = "Bearer";
 }).AddJwtBearer(options =>
 {
-    options.RequireHttpsMetadata = false;
+    options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
 });
 
 builder.Services.AddAuthorization(opts =>
@@ -106,11 +106,10 @@ if (app.Environment.IsProduction())
 
 
 
-app.UseRateLimiter();
-
 app.UseAuthentication();
-app.UseInfrastructureMiddleware();
+app.UseInfrastructureMiddleware();  // IAMMiddleware sets ctx.User claims here
 app.UseAuthorization();
+app.UseRateLimiter();               // must run after auth so ReportPolicy can partition by user ID
 
 app.MapControllers();
 
