@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+    <suppress until="2026-06-30Z">
+        <notes><![CDATA[
+        org.eclipse.angus:angus-activation 2.0.3 is the latest stable release in Maven Central.
+        Dependency-Check maps it to the wider angus_mail CPE; review when a newer stable Angus
+        Activation release is available.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.eclipse\.angus/angus-activation@2\.0\.3$</packageUrl>
+        <cve>CVE-2025-7962</cve>
+    </suppress>
+    <suppress until="2026-06-30Z">
+        <notes><![CDATA[
+        Apache Tomcat 10.1.54 is the latest 10.1.x release available in Maven Central for
+        Spring Boot 3.5.x. Review and remove this suppression when a fixed 10.1.x release is
+        available or after a tested migration to the next supported Spring Boot/Tomcat line.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.apache\.tomcat\.embed/tomcat-embed-core@10\.1\.54$</packageUrl>
+        <cve>CVE-2026-41293</cve>
+        <cve>CVE-2026-41284</cve>
+        <cve>CVE-2026-43513</cve>
+        <cve>CVE-2026-43512</cve>
+        <cve>CVE-2026-42498</cve>
+        <cve>CVE-2026-43515</cve>
+        <cve>CVE-2026-43514</cve>
+    </suppress>
+    <suppress until="2026-06-30Z">
+        <notes><![CDATA[
+        Apache Tomcat 10.1.54 is the latest 10.1.x release available in Maven Central for
+        Spring Boot 3.5.x. This suppresses the matching embedded WebSocket artifact from the
+        same Tomcat release and must be reviewed with the core Tomcat suppression.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.apache\.tomcat\.embed/tomcat-embed-websocket@10\.1\.54$</packageUrl>
+        <cve>CVE-2026-41293</cve>
+        <cve>CVE-2026-41284</cve>
+        <cve>CVE-2026-43513</cve>
+        <cve>CVE-2026-43512</cve>
+        <cve>CVE-2026-42498</cve>
+        <cve>CVE-2026-43515</cve>
+        <cve>CVE-2026-43514</cve>
+    </suppress>
+    <suppress until="2026-07-31Z">
+        <notes><![CDATA[
+        Spring Framework 6.2.18 is the version managed by Spring Boot 3.5.14 (the release in use).
+        These CVEs (CVSS 7.5) are framework-wide: Dependency-Check maps each one to every Spring
+        Framework artifact of this version (spring-core, spring-tx, spring-beans, spring-web, ...).
+        The regex therefore covers the whole org.springframework umbrella at 6.2.18, while the CVE
+        list stays specific so only these advisories are suppressed. No fixed Spring Boot 3.5.x
+        release is available at the Sprint 2 submission (2026-06-16). Risk accepted and time-boxed;
+        upgrade Spring Boot when a patched 3.5.x / 3.6.x line is published.
+        Tracked in Deliverables/phase2/sprint2/security_findings.md.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.springframework/spring-[a-z]+@6\.2\.18$</packageUrl>
+        <cve>CVE-2026-41838</cve>
+        <cve>CVE-2026-41842</cve>
+        <cve>CVE-2026-41848</cve>
+        <cve>CVE-2026-41850</cve>
+        <cve>CVE-2026-41851</cve>
+    </suppress>
+    <suppress until="2026-07-31Z">
+        <notes><![CDATA[
+        Spring Security 6.5.10 is managed by Spring Boot 3.5.14. CVE-2026-40988 (CVSS 7.5) is
+        framework-wide: Dependency-Check maps it to every Spring Security artifact of this version
+        (spring-security-core, spring-security-web, spring-security-config, ...). The regex covers
+        the whole org.springframework.security umbrella at 6.5.10 while the CVE list stays specific.
+        No fixed release for the 3.5.x line at submission. Risk accepted and time-boxed; review with
+        the spring-core suppression on the next Spring Boot upgrade.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.springframework\.security/spring-security-[a-z]+@6\.5\.10$</packageUrl>
+        <cve>CVE-2026-40988</cve>
+    </suppress>
+</suppressions>
